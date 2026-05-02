@@ -1,0 +1,8 @@
+session.beginTransaction();
+
+Invoice inv = session.get(Invoice.class, 1);
+inv.setStatus("Completed");
+
+session.update(inv);
+
+session.getTransaction().commit();

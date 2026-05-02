@@ -1,0 +1,6 @@
+@Override
+public String toString() {
+    return "Invoice [id=" + id + ", name=" + name + 
+           ", date=" + date + ", status=" + status + 
+           ", amount=" + amount + "]";
+}

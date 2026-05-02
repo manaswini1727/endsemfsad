@@ -1,0 +1,45 @@
+package com.klef.fsad.exam;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+
+import java.util.Date;
+import java.util.List;
+
+public class ClientDemo {
+
+    public static void main(String[] args) {
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        // INSERT RECORDS
+        Transaction tx = session.beginTransaction();
+
+        Invoice i1 = new Invoice("Invoice A", new Date(), "Paid", 5000);
+        Invoice i2 = new Invoice("Invoice B", new Date(), "Pending", 3000);
+
+        session.save(i1);
+        session.save(i2);
+
+        tx.commit();
+
+        // FETCH ALL RECORDS USING HQL
+        session.beginTransaction();
+
+        String hql = "FROM Invoice";
+        Query<Invoice> query = session.createQuery(hql, Invoice.class);
+
+        List<Invoice> list = query.getResultList();
+
+        for (Invoice inv : list) {
+            System.out.println(inv.getId() + " "
+                    + inv.getName() + " "
+                    + inv.getStatus() + " "
+                    + inv.getAmount());
+        }
+
+        session.getTransaction().commit();
+        session.close();
+    }
+}

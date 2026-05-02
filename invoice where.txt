@@ -1,0 +1,5 @@
+String hql = "FROM Invoice WHERE status=?1";
+Query<Invoice> query = session.createQuery(hql, Invoice.class);
+query.setParameter(1, "Paid");
+
+List<Invoice> list = query.getResultList();
